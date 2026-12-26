@@ -1,0 +1,123 @@
+{
+ "analysis_status": "Post hoc, added for the camera-ready version; replaces signed-rank p-values that treated overlapping splits as independent. No threshold changed.",
+ "method": "corrected resampled t-test, variance factor 1/J + n_test/n_train, df = J - 1; Holm over the five between-arm comparisons",
+ "n_splits": 20,
+ "test_size": 0.3,
+ "between_arm": [
+  {
+   "comparison": "mlp_vs_gbm",
+   "quantity": "auroc",
+   "mean_difference": -0.0017584354210542885,
+   "ci95": [
+    -0.002492068182844617,
+    -0.0010248026592639596
+   ],
+   "t": -5.016743834351955,
+   "p_corrected": 7.658328644013014e-05,
+   "p_wilcoxon": 1.9073486328125e-06,
+   "p_holm": 0.0002297498593203904
+  },
+  {
+   "comparison": "mlp_vs_gbm",
+   "quantity": "violation_rate_deployed",
+   "mean_difference": -0.002584650467705335,
+   "ci95": [
+    -0.029223162633378666,
+    0.024053861697968
+   ],
+   "t": -0.203079495112193,
+   "p_corrected": 0.8412319110287293,
+   "p_wilcoxon": 0.5958194732666016,
+   "p_holm": 1.0
+  },
+  {
+   "comparison": "mlp_vs_logistic",
+   "quantity": "auroc",
+   "mean_difference": 0.07354317059890816,
+   "ci95": [
+    0.07147992771347077,
+    0.07560641348434556
+   ],
+   "t": 74.6047041709958,
+   "p_corrected": 6.44261202119315e-25,
+   "p_wilcoxon": 1.9073486328125e-06,
+   "p_holm": 3.221306010596575e-24
+  },
+  {
+   "comparison": "mlp_vs_logistic",
+   "quantity": "violation_rate_deployed",
+   "mean_difference": 0.08548439996269344,
+   "ci95": [
+    0.052157789128665796,
+    0.11881101079672109
+   ],
+   "t": 5.3687098964138755,
+   "p_corrected": 3.512582298343291e-05,
+   "p_wilcoxon": 1.9073486328125e-06,
+   "p_holm": 0.00014050329193373163
+  },
+  {
+   "comparison": "mlp_vs_pure_neural",
+   "quantity": "auroc",
+   "mean_difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "t": null,
+   "p_corrected": 1.0,
+   "p_wilcoxon": 1.0,
+   "p_holm": 1.0
+  }
+ ],
+ "matched_control": [
+  {
+   "comparison": "icd_minus_kdigo_target",
+   "quantity": "violation_rate_deployed",
+   "mean_difference": 0.7184422587436365,
+   "ci95": [
+    0.6900695769640078,
+    0.7468149405232652
+   ],
+   "t": 52.99875919143886,
+   "p_corrected": 4.1445019478158887e-22,
+   "p_wilcoxon": 1.9073486328125e-06
+  },
+  {
+   "comparison": "icd_minus_kdigo_target",
+   "quantity": "coverage_severe",
+   "mean_difference": -0.13244971371963055,
+   "ci95": [
+    -0.14736912840720334,
+    -0.11753029903205775
+   ],
+   "t": -18.581187172549946,
+   "p_corrected": 1.208083288955391e-13,
+   "p_wilcoxon": 1.9073486328125e-06
+  },
+  {
+   "comparison": "icd_minus_kdigo_target",
+   "quantity": "auroc_own_target",
+   "mean_difference": 0.10227006079576983,
+   "ci95": [
+    0.09949421501351349,
+    0.10504590657802618
+   ],
+   "t": 77.11296450963266,
+   "p_corrected": 3.443935610968012e-25,
+   "p_wilcoxon": 1.9073486328125e-06
+  }
+ ],
+ "confident_denial_rate_on_severe": {
+  "per_non_deferred_decision": {
+   "mean": 0.7142528955761426,
+   "p5": 0.6826229107668388,
+   "p95": 0.7443813463601162
+  },
+  "per_severe_case": {
+   "mean": 0.570393487357172,
+   "p5": 0.5392246376811595,
+   "p95": 0.5964076580439353
+  }
+ }
+}

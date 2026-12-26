@@ -524,3 +524,13 @@ bound) but the abstention-direction sub-criterion did not trigger (model no less
 on later eras) and NC-C did not flag — reported honestly as: this task exhibits little
 exploitable era shift for lab-based AKI. Shift is a separate diagnostic and does not gate
 the three-axis audit-readiness count.
+
+## v1.14 — W3PHIAI-27 camera-ready (2026-12-26): between-arm tests corrected, no threshold changed
+
+Post hoc, in response to the workshop reviews. Not pre-registered.
+
+| Item | What was done | Result |
+|---|---|---|
+| Between-arm and matched-control tests | `scripts/14_corrected_resampled_tests.py` → `results/corrected_resampled_tests.json`. Scripts 06 and 09 used a Wilcoxon signed-rank test over 20 splits that re-partition the same patients, which overstates the evidence. Replaced in the paper by the corrected resampled t-test (Nadeau and Bengio, 2003), Holm over the same five comparisons. The original outputs of scripts 06 and 09 are unchanged. | MLP vs GBM AUROC p_Holm 2.3e-4 (was 9.5e-6); MLP vs GBM violation rate 1.0 (was 1.0); MLP vs logistic violation rate 1.4e-4 (was 9.5e-6). No conclusion changes. |
+| Second denominator | Confident-denial rate over all severe cases, deferred ones included, reported beside the rate over non-deferred decisions. | 0.570 (p5–p95 0.539–0.596) beside 0.714. |
+| Wording | The supplementary no longer calls the nadir baseline, the missing RRT criterion or the missing eGFR limb conservative; the mean severe coverage in the caption of Table S8 is corrected from 0.78 to 0.80 (0.78 is the 5th percentile). | text only |

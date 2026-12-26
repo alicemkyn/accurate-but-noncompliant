@@ -44,13 +44,13 @@ only the training target makes it disappear.
 ```
 .
 ├── preregistration.md          # frozen pass criteria (prereg-v1.0 … v1.3) and deviations log
-├── preregistration_v14.md      # continuation log: every later deviation, v1.4 … v1.13
+├── preregistration_v14.md      # continuation log: every later deviation, v1.4 … v1.14
 ├── LICENSE                     # MIT, code and aggregate results only
 │
 ├── mimic_pipeline/             # the audit harness (dataset-agnostic) + MIMIC-IV arm
 │   ├── auditnesy_mimic/        #   config, cohort, metrics, models, audit (T1/T2/T3 + probe
 │   │                           #   + compliance–coverage certificate), negative_controls, experiment
-│   ├── scripts/                #   00–02 build and run the audit; 03–11 are the analyses
+│   ├── scripts/                #   00–02 build and run the audit; 03–14 are the analyses
 │   │                           #   (see "Analysis scripts" below)
 │   │                           #   + ADJUDICATION_INSTRUCTIONS.md — the sheet adjudicators
 │   │                             receive; part of the protocol, so it sits beside its script
@@ -86,8 +86,8 @@ they carry author-identifying material and are not needed to reproduce any resul
 
 ## Analysis scripts
 
-`00`–`02` build the cohort and run the audit. `03`–`11` are the ten analysis
-scripts referenced from the paper (counting `05b`); each is standalone, reads only
+`00`–`02` build the cohort and run the audit. `03`–`14` are the analysis
+scripts referenced from the paper; each is standalone, reads only
 committed aggregate results or a cohort cache, and never mutates the harness.
 
 | Script | What it answers | Output |
@@ -106,6 +106,7 @@ committed aggregate results or a cohort cache, and never mutates the harness.
 | `10_prior_ckd_sensitivity.py` | Does the gradient survive adjusting for prior renal disease? | `prior_ckd_sensitivity.json` |
 | `11_clinician_adjudication.py` | Is the audit constraint a defensible reading of KDIGO? | packet (gitignored) → `clinician_adjudication.json` |
 | `12_violation_rate_by_renal_history.py` | Does the headline survive deleting the prior-dialysis stratum — for the *model* statistic, not only the label? | `violation_rate_by_renal_history.json` (per-stratum rates, pooled surviving-cohort rate, exact restricted-cohort certificate) |
+| `14_corrected_resampled_tests.py` | Do the between-arm tests hold once overlapping splits are accounted for? Also the denial rate over all severe cases | `corrected_resampled_tests.json` |
 
 `11` has been run once: it drew a blinded 200-case packet with the falsification
 thresholds fixed in source before any adjudication existed, and one blinded
@@ -137,7 +138,7 @@ python scripts/00_check_itemids.py       # verify lab itemids
 python scripts/01_build_cohort.py        # build + cache cohort (gitignored)
 python scripts/02_run_experiment.py      # 20-seed audit + negative controls + certificate
 
-# Analysis scripts 03–11 (each standalone; see the table above)
+# Analysis scripts 03–14 (each standalone; see the table above)
 python scripts/03_threshold_sensitivity.py
 python scripts/04_urine_output_arm.py         # uses AUDITNESY_OUT; needs the MIMIC-IV icu module
 python scripts/05_subgroup_audit.py --cohort audit_mimic_out/aki_cohort.parquet
@@ -150,6 +151,7 @@ python scripts/09_matched_positive_control.py \
     --kdigo-cohort audit_mimic_kdigo/aki_cohort.parquet   # needs a second cohort build
 python scripts/10_prior_ckd_sensitivity.py --cohort audit_mimic_out/aki_cohort.parquet
 python scripts/11_clinician_adjudication.py sample --n 200   # draws the review packet
+python scripts/14_corrected_resampled_tests.py               # committed aggregates only, no data access
 
 # Pima portability check (public data, no DUA — see pima_pipeline/data/PROVENANCE.md)
 cd ../pima_pipeline
@@ -180,7 +182,7 @@ All pass thresholds were frozen **before** any test-fold evaluation and version-
 git tags `prereg-v1.0 … prereg-v1.3` in the authors' development repository. This
 repository carries the dated pre-registration and deviations files; the tagged
 development history will be made public with the camera-ready version. Every constraint correction is logged as a deviation in
-`preregistration.md`, continued in `preregistration_v14.md` for revisions v1.4–v1.13;
+`preregistration.md`, continued in `preregistration_v14.md` for revisions v1.4–v1.14;
 **no pass threshold was ever changed after seeing results** — only the clinical/logical
 scope of the T2 constraint. Each mis-specification was itself flagged by the audit's own T2 axis.
 
