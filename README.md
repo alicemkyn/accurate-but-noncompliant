@@ -181,7 +181,8 @@ green run without MIMIC access does not mean the data-facing logic was exercised
 All pass thresholds were frozen **before** any test-fold evaluation and version-controlled as
 git tags `prereg-v1.0 … prereg-v1.3` in the authors' development repository. This
 repository carries the dated pre-registration and deviations files; the tagged
-development history will be made public with the camera-ready version. Every constraint correction is logged as a deviation in
+pre-registration history is kept in the development repository and is available from the
+corresponding author on request. Every constraint correction is logged as a deviation in
 `preregistration.md`, continued in `preregistration_v14.md` for revisions v1.4–v1.14;
 **no pass threshold was ever changed after seeing results** — only the clinical/logical
 scope of the T2 constraint. Each mis-specification was itself flagged by the audit's own T2 axis.
